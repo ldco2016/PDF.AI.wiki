@@ -80,3 +80,11 @@ def set_conversation_components(
 ```
 
 At some point in time the web module will need to call functions that the app chat module has implemented:
+
+![](https://private-user-images.githubusercontent.com/13081018/351414637-33b4b13d-fee9-4314-a958-37a98540cd37.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjE3NTMxMzIsIm5iZiI6MTcyMTc1MjgzMiwicGF0aCI6Ii8xMzA4MTAxOC8zNTE0MTQ2MzctMzNiNGIxM2QtZmVlOS00MzE0LWE5NTgtMzdhOTg1NDBjZDM3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA3MjMlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNzIzVDE2NDAzMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNhYmIyZGVkOTk3ODAwODdiMWZkMzdlMGI4ZTBmZDg5YTNlNTlmNTJiMjdmNWQxMDIxNWE5NDJjZTUxYzU5NTUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.YFeXhTnZymyGGP4B1Lj9QCvGPXK87pjcvYs4jgM9RSg)
+
+I wanted to make it super obvious how these modules interact with each other. The **app.chat** is a standalone module that can be used somewhere else, making this code very reusable and interesting.
+
+As of this writing I am working on implementing the four functions of the **app.chat** module: `build_chat()`, `create_embeddings_for_pdf()`, `score_conversation()` and `get_scores()`.
+
+
