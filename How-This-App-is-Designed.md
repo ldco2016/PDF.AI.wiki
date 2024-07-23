@@ -7,3 +7,74 @@ The two we will focus on is inside the app folder, which is `chat/` and `web/`. 
 The goal of this application is the **app.chat** module. I will be adding a ton of code to it and then there is the **app.web** which is about web development.
 
 I have designed these modules to interact with each other at specific functions:
+![](https://private-user-images.githubusercontent.com/13081018/351412986-61d63042-785d-45d3-ad6e-6fe776d20a82.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjE3NTI4MTAsIm5iZiI6MTcyMTc1MjUxMCwicGF0aCI6Ii8xMzA4MTAxOC8zNTE0MTI5ODYtNjFkNjMwNDItNzg1ZC00NWQzLWFkNmUtNmZlNzc2ZDIwYTgyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA3MjMlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNzIzVDE2MzUxMFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE2Yjk5NTdlODIzMGU5ODNjMWUzNjQxMzAxMmQ2YTFlNTI1MTJkNGM4ZTcxOGNjYTZlYThkZDg0M2Y1MzdkMWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.To2qLA-q19fOOHVd4fjoAeVrJV5I_asm4s_TT9A2ij8)
+
+We call four different functions provided by the web module. These functions have been implemented inside the **app.web** in __api.py__:
+
+```python
+from typing import Dict
+from langchain.schema.messages import AIMessage, HumanMessage, SystemMessage
+from app.web.db import db
+from app.web.db.models import Message
+from app.web.db.models.conversation import Conversation
+
+
+def get_messages_by_conversation_id(
+    conversation_id: str,
+) -> AIMessage | HumanMessage | SystemMessage:
+    """
+    Finds all messages that belong to the given conversation_id
+
+    :param conversation_id: The id of the conversation
+
+    :return: A list of messages
+    """
+    messages = (
+        db.session.query(Message)
+        .filter_by(conversation_id=conversation_id)
+        .order_by(Message.created_on.desc())
+    )
+    return [message.as_lc_message() for message in messages]
+
+
+def add_message_to_conversation(
+    conversation_id: str, role: str, content: str
+) -> Message:
+    """
+    Creates and stores a new message tied to the given conversation_id
+        with the provided role and content
+
+    :param conversation_id: The id of the conversation
+    :param role: The role of the message
+    :param content: The content of the message
+
+    :return: The created message
+    """
+    return Message.create(
+        conversation_id=conversation_id,
+        role=role,
+        content=content,
+    )
+
+
+def get_conversation_components(conversation_id: str) -> Dict[str, str]:
+    """
+    Returns the components used in a conversation
+    """
+    conversation = Conversation.find_by(id=conversation_id)
+    return {
+        "llm": conversation.llm,
+        "retriever": conversation.retriever,
+        "memory": conversation.memory,
+    }
+
+
+def set_conversation_components(
+    conversation_id: str, llm: str, retriever: str, memory: str
+) -> None:
+    """
+    Sets the components used by a conversation
+    """
+    conversation = Conversation.find_by(id=conversation_id)
+    conversation.update(llm=llm, retriever=retriever, memory=memory)
+```
