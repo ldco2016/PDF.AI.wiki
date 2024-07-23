@@ -7,6 +7,9 @@ This is a web application, so we are going to be running a server on our termina
 We show the name of all the pdf documents they have uploaded, the id and the link to go and view that particular pdf. If the user wants to upload a new pdf they will click on the new button and it will take them to the form you see on the right.
 
 If a user clicks on "Choose File", we show a Dialog that says "select a pdf to upload", they will select a pdf on their computer and click on submit and that will load the pdf to our server. When the user decides to click on the "View" link of one of their pdfs it will take them to the main page of our entire application, the real main interface:
+![](https://private-user-images.githubusercontent.com/13081018/351404744-84eeed73-be4c-4b9f-a3eb-f7aa87a95144.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjE3NTE0MjcsIm5iZiI6MTcyMTc1MTEyNywicGF0aCI6Ii8xMzA4MTAxOC8zNTE0MDQ3NDQtODRlZWVkNzMtYmU0Yy00YjlmLWEzZWItZjdhYTg3YTk1MTQ0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA3MjMlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNzIzVDE2MTIwN1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTc0YjgwMmVhZjI3NzEwNzQ2Y2ZjYzhjZTU1YTJhMzczOTk1ZTA3NzlkZmIzYTI5NTZhZDUwZmI2NmJiMjZjZTgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.VNEllWHeESDibD2ZCaWEY8XvBz5qy55aQmNmZhFKhZM)
+
+
 
 
 
