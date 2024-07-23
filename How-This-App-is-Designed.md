@@ -78,3 +78,5 @@ def set_conversation_components(
     conversation = Conversation.find_by(id=conversation_id)
     conversation.update(llm=llm, retriever=retriever, memory=memory)
 ```
+
+At some point in time the web module will need to call functions that the app chat module has implemented:
