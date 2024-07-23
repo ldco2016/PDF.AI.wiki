@@ -2,3 +2,11 @@
 
 This is a web application, so we are going to be running a server on our terminal and access our application on the browser. This application will have full authentication, so when a user comes to our app we will ask them to sign in or sign up to our app and once they have done so, they are going to see a dashboard of sorts with a list of all the pdf documents they have uploaded in the past.
 
+![](https://private-user-images.githubusercontent.com/13081018/351403739-ccef1b87-3387-431a-ba6d-a97e83c57fcb.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjE3NTEyMzAsIm5iZiI6MTcyMTc1MDkzMCwicGF0aCI6Ii8xMzA4MTAxOC8zNTE0MDM3MzktY2NlZjFiODctMzM4Ny00MzFhLWJhNmQtYTk3ZTgzYzU3ZmNiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA3MjMlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNzIzVDE2MDg1MFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTU4NGZmOTk2MmNiNzUwN2I2MTQ4NzEzZTE3MmQ3OWNiM2QzODEzYTkxYjJjMWNkMmRlN2RiNTIyMTcyYWNmYWYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.P-k_LOJAn_Hpd-mFZX9319lf0Xkyj1vl6BvjftD8yDc)
+
+We show the name of all the pdf documents they have uploaded, the id and the link to go and view that particular pdf. If the user wants to upload a new pdf they will click on the new button and it will take them to the form you see on the right.
+
+If a user clicks on "Choose File", we show a Dialog that says "select a pdf to upload", they will select a pdf on their computer and click on submit and that will load the pdf to our server. When the user decides to click on the "View" link of one of their pdfs it will take them to the main page of our entire application, the real main interface:
+
+
+
