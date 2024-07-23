@@ -1,0 +1,1 @@
+I have labeled some of the different files and folders inside this app in order to help explain how it is designed.
