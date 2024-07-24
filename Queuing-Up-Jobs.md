@@ -1,0 +1,1 @@
+Whenever someone uploads a pdf file instead of uploading all the embeddings immediately, we are going to receive the file and queue up a job and send it to the worker and tell the worker to generate all those embeddings.
