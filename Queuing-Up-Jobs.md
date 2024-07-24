@@ -84,3 +84,25 @@ def upload_file(file_id, file_path, file_name):
 
     return pdf.as_dict()
 ```
+
+So after starting up the python server with `inv dev`, the `redis-server` and `inv devworker` for the worker, then I attempt to upload the document again and you see a brief delay in the progress bar, but you do see the progress bar complete and then if you look in the terminal for the worker you see the following:
+
+```
+[tasks]
+  . app.web.tasks.embeddings.process_document
+
+[2024-07-24 14:54:01,083: INFO/MainProcess] Connected to redis://localhost:6379//
+[2024-07-24 14:54:01,088: INFO/MainProcess] mingle: searching for neighbors
+[2024-07-24 14:54:02,096: INFO/MainProcess] mingle: all alone
+[2024-07-24 14:54:02,109: INFO/MainProcess] celery@Luiss-MacBook-Pro.local ready.
+[2024-07-24 14:57:08,542: INFO/MainProcess] Task app.web.tasks.embeddings.process_document[a9a19526-f4e3-4a25-9b3f-d834a353d6a7] received
+[2024-07-24 14:57:12,810: INFO/MainProcess] Task app.web.tasks.embeddings.process_document[a9a19526-f4e3-4a25-9b3f-d834a353d6a7] succeeded in 4.262800140015315s: None
+```
+
+Take not of the two lines:
+
+```
+[2024-07-24 14:57:08,542: INFO/MainProcess] Task app.web.tasks.embeddings.process_document[a9a19526-f4e3-4a25-9b3f-d834a353d6a7] received
+[2024-07-24 14:57:12,810: INFO/MainProcess] Task app.web.tasks.embeddings.process_document[a9a19526-f4e3-4a25-9b3f-d834a353d6a7] succeeded in 
+```
+This is the process of inserting those vectors into our pinecone index and then we are told that the task has succeeded. That's it! We have added successfully a worker process to our project and we've delegated generating those embeddings to the worker. So no longer does a user have to sit around and wait for the embeddings to be created. They can sit back and then return and ask some questions once the embeddings have been created.
