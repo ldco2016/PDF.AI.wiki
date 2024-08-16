@@ -43,5 +43,9 @@ Upsides:
 **Easy to make a custom memory to use the database** utilizing **CustomMemory**.
 
 LangChain comes with classes specifically made for implementing Option 3.
-![](
+![](https://private-user-images.githubusercontent.com/13081018/358696648-577fd854-127a-4076-83f7-c5f458e6858c.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjM4MzcxMzAsIm5iZiI6MTcyMzgzNjgzMCwicGF0aCI6Ii8xMzA4MTAxOC8zNTg2OTY2NDgtNTc3ZmQ4NTQtMTI3YS00MDc2LTgzZjctYzVmNDU4ZTY4NThjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODE2VDE5MzM1MFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTcyNjM5OWU0NTY1YWM4MGQ1ODgwNTQwYTJlNjQzMjBhZTJhNzcwOGZkZGY4M2I2ZWM0MmNmOTJhMjdkZTEyN2MmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.hQvM68hmfnOh7RkH54-9hodjFs13J9cQw6-uDUcyg1s)
+
+They are intended to store values in a database and use them in a chain, but I recommend not to use these classes in LangChain because its important as developers to understand the structures of data we are storing into a database and use of these classes make that hidden. It will not be immediately clear how that data is being stored. I personally wire this stuff up myself which makes my life way easier.
+
+
 
