@@ -4,4 +4,13 @@
 - Need to handle vague user messages (This is deceptively challenging)
 
 #### Document retrieval needs to be scoped to a particular PDF
+![](https://private-user-images.githubusercontent.com/13081018/358687987-b6a5f8a1-a958-4cb9-9411-b011d56426f9.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjM4MzU4NzcsIm5iZiI6MTcyMzgzNTU3NywicGF0aCI6Ii8xMzA4MTAxOC8zNTg2ODc5ODctYjZhNWY4YTEtYTk1OC00Y2I5LTk0MTEtYjAxMWQ1NjQyNmY5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODE2VDE5MTI1N1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE2MjJmMDUyMzJhMTEyNzdmNjJkZjRlMGZiYzZkNDJhNTAyMzc5OTNkOWY4Y2VmZDllNzc4MmUyNjFjZTBmMzMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.kl5cUZ7klTRtv_sth7hv8Y6TC48IberZJq7w1GheZvI)
+
+I will be making a Pinecone instance similar to a Chroma instance and eventually make use of a `RedundantFilterRetriever()`, but when we take our vector store and call that `as_retriever` function we are going to pass it the `search_kwargs` or keyword arguments. So if I do a filter of: `search_kwargs = { "filter": {"pdf_id": 123}}` and then apply an instance of the `retriever` I will only be looking for document with **metadata** of **pdf_id** and nothing else and thats how we are going to scope this search.
+
+#### Needs to organize and persist messages + conversations so they can be used by both web + chat
+There are a couple of ways to implement this:
+
+#### Option 1
+Store messages on the client (browser). Whenever user submits a question, send all messages over:
 ![](
