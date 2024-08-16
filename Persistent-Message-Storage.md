@@ -35,4 +35,13 @@ Each conversation would need its own `ChatBufferMemory` but because the messages
 ### Option 3
 Store messages in a database
 This is our solution. We are going to store the messages in a database.
+![](https://private-user-images.githubusercontent.com/13081018/358695682-6e2871c3-b0b4-4155-b77c-99a0feae0ea2.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjM4MzY4NDMsIm5iZiI6MTcyMzgzNjU0MywicGF0aCI6Ii8xMzA4MTAxOC8zNTg2OTU2ODItNmUyODcxYzMtYjBiNC00MTU1LWI3N2MtOTlhMGZlYWUwZWEyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODE2VDE5MjkwM1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTViMTMwMjY3YWM1YThmMDgyZGYxNmExNjVlNGViNjA5NTYyNzAwODE3ZGJlNmVmOWVhMTM1ODFiZTMzNjBhZjEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.Jeih9CbJdGTX_83wxB7YQuHooxitxSynys0Aks-4DDQ)
+Inside the database is a list of messages and each message gets an id of the conversation the message belongs to, the content of that message, the role. 
+
+Upsides:
+**Easy to show a list of messages without involving memory, chains, etcetera.***
+**Easy to make a custom memory to use the database** utilizing **CustomMemory**.
+
+LangChain comes with classes specifically made for implementing Option 3.
 ![](
+
