@@ -24,4 +24,15 @@ So we say no to **Option 1**.
 
 #### Option 2
 Store messages on Python server in a `ChatBufferMemory`.
+![](https://private-user-images.githubusercontent.com/13081018/358694541-76f5f85f-f7e6-4af9-acea-431a33ed2f9c.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjM4MzY1MTIsIm5iZiI6MTcyMzgzNjIxMiwicGF0aCI6Ii8xMzA4MTAxOC8zNTg2OTQ1NDEtNzZmNWY4NWYtZjdlNi00YWY5LWFjZWEtNDMxYTMzZWQyZjljLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODE2VDE5MjMzMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNmODhiZTY3MTY1Y2U0NDNiYWI5MzAyMzMzN2Q2NWJhMjI1YTIyYmI0OWUyMWFmMzgwNGYxZjdhN2RiYzMzYjcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.vrLcN_9gS8qkxu0cV0knPdHE12eUSBUsW_ihhoihH9s)
+
+The nice thing about this approach is that we are clearly building up a bunch of messages over time and even if we close the browser and come back later, the messages are stored inside that `ChatBufferMemory`.
+
+Downside: **ChatBufferMemory stores messages in a list** in computer memory, RAM, if we restart server, all messages are lost. If we only create one instance of `ChatBufferMemory` then all users are sharing the same `ChatBufferMemory` so we would need an instance of `ChatBufferMemory` per user coming to the application.
+
+Each conversation would need its own `ChatBufferMemory` but because the messages are not persisted, still not a good solution.
+
+### Option 3
+Store messages in a database
+This is our solution. We are going to store the messages in a database.
 ![](
