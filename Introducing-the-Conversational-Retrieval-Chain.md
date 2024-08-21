@@ -23,4 +23,10 @@ One workaround is using the sum of all the previous messages from the users inpu
 
 We can already see we are going to get some weird output from this because the context we are providing has nothing to do with how spice is made. So making use of a standard **RetrievalQA** chain is not going to yield very good results so we probably do not want to do it. So instead lets take a look at option number 2, slightly different in nature called a **ConversationalRetrieval Chain**.
 
+![](https://private-user-images.githubusercontent.com/13081018/359942980-1f9b5135-af99-4c53-b3d5-57116ec709e8.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjQyNTAxNzMsIm5iZiI6MTcyNDI0OTg3MywicGF0aCI6Ii8xMzA4MTAxOC8zNTk5NDI5ODAtMWY5YjUxMzUtYWY5OS00YzUzLWIzZDUtNTcxMTZlYzcwOWU4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MjElMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODIxVDE0MTc1M1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTAxMTRmYTViMzQxMmRjZTEzZDQ4YjFhNDhmOWIzMzdjYTM1YjFmMWI2ODIzYWFjNjcwMWIyMGRjMjFlNzgwMDcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.4xPmPWt1L4U4N44AoBb8FV__rJmtlYretmukeHdM_Vk)
+
+The word **Conversational** in there indicates this would probably suit us better. A **ConversationalRetrieval Chain** is a bit tricky, it actually consists of two chains inside of it. In the source code its referred to as the **Condense Question Chain** and the **Combine Docs Chain**. Both of these chains are support by a single copy of **memory**.
+
+#### How ConversationalRetrieval Chain Works
+When we first feed a message into the **ConversationalRetrieval Chain** for the first time, our **memory** starts out as completely empty.
 ![](
