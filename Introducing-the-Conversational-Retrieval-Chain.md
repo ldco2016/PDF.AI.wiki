@@ -3,4 +3,20 @@
 - Need to organize and persist messages + conversations so they can be used by both web + chat.
 - Need to handle vague user messages
 
+
+#### A Reminder on How RetrievalQA Chain Works
+![](https://private-user-images.githubusercontent.com/13081018/359932791-be7465c3-bc4a-4cb2-8ae2-28a2f75ed942.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjQyNDkzNTEsIm5iZiI6MTcyNDI0OTA1MSwicGF0aCI6Ii8xMzA4MTAxOC8zNTk5MzI3OTEtYmU3NDY1YzMtYmM0YS00Y2IyLThhZTItMjhhMmY3NWVkOTQyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MjElMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODIxVDE0MDQxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE4NjQ5ZDQzZDMxODJjNzNiNWFlNGJjNTc1MTg1MWFkNDVkZmE4ZWE2NmFlZTM2MjQ4Y2ZhNzE2MTAzNzFjYjAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.5AIJ25jGiDKD86igpbVOdNITIfOQTOM3cCjsrno7aJc)
+
+Everything begins with a user asking a question. We take that question and turn it into an embedding and then do a similarity search with our retriever and get back a relevant document. Then take the users question and the most relevant document and put them into a prompt, feed that into our language model and then get back some output.
+
+However, the downside to using a `RetrievalQA` chain is that it does not have memory. A **RetrievalQA** chain is designed for a single question and a single answer and its not supposed to be used in a conversational fashion, but we are building a conversational style app here.
+
+Follow up questions that are vague and fed it into a **RetrievalQA** chain, the user would probably get back a response of "how much what?" or something like that, there is no memory of the previous question. Now LangChain is pretty hackable we could probably extend it and customize the **RetrievalQA** but even if we did...things get really interesting.
+
+Maybe we asked a question and received a response and we have some memory and then we ask our follow up question of "how much?".
+
+Imagine the process just covered above, we take that question and create an embedding out of it, do a similarity search and when we do that kind of search on a document, the question "how much?" is out of context so what we get out of an embedding will not be useful.
+
+One workaround is using the sum of all the previous messages from the users input. Maybe the user asked a question and received a response, so maybe we take all the messages to generate an embedding, but the problem is maybe the user is talking about one topic and then a completely different topic in the most recent message, so we might end up with an embedding that trends towards the first couple of questions, but it will not answer the most recent question.
+
 ![](
