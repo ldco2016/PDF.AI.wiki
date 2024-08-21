@@ -19,4 +19,8 @@ Imagine the process just covered above, we take that question and create an embe
 
 One workaround is using the sum of all the previous messages from the users input. Maybe the user asked a question and received a response, so maybe we take all the messages to generate an embedding, but the problem is maybe the user is talking about one topic and then a completely different topic in the most recent message, so we might end up with an embedding that trends towards the first couple of questions, but it will not answer the most recent question.
 
+![](https://private-user-images.githubusercontent.com/13081018/359940111-9f24af27-99f4-4137-bbe2-a79800ab9277.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjQyNDk5MDEsIm5iZiI6MTcyNDI0OTYwMSwicGF0aCI6Ii8xMzA4MTAxOC8zNTk5NDAxMTEtOWYyNGFmMjctOTlmNC00MTM3LWJiZTItYTc5ODAwYWI5Mjc3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MjElMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODIxVDE0MTMyMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFmNzgzOTdhMDQ0MmVjNmVhY2QyNjRiYjYxOGQ3MmUwNjExMjY5MzM1MGE2ODc5YWFiMWViODBhNWZhZTA1ZGMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.P-oBuIuJ7kub7d8jtjdz3rV3BC7Goe2uWzT_2W0kRZU)
+
+We can already see we are going to get some weird output from this because the context we are providing has nothing to do with how spice is made. So making use of a standard **RetrievalQA** chain is not going to yield very good results so we probably do not want to do it. So instead lets take a look at option number 2, slightly different in nature called a **ConversationalRetrieval Chain**.
+
 ![](
