@@ -31,3 +31,10 @@ The word **Conversational** in there indicates this would probably suit us bette
 When we first feed a message into the **ConversationalRetrieval Chain** for the first time, our **memory** starts out as completely empty.
 ![](https://private-user-images.githubusercontent.com/13081018/359947141-16545a16-888d-4fab-a112-3f73e1240d57.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjQyNTA0MjcsIm5iZiI6MTcyNDI1MDEyNywicGF0aCI6Ii8xMzA4MTAxOC8zNTk5NDcxNDEtMTY1NDVhMTYtODg4ZC00ZmFiLWExMTItM2Y3M2UxMjQwZDU3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MjElMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODIxVDE0MjIwN1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTJkMGM0ZGZkM2Q5ZmY2MTQxYzVjNmQyODc3YmJhZWY5YzY2MmQ3MGNkNTJjOTEzMmFlMzBjYTQ2ZjU4ZmQ0ZDAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.5_t_mBs_fFXq54BrjehZy55B0Gk-c4Q1eTCTinVtc08)
 
+The **Combine Docs Chain** works identical to how a **RetrievalQA Chain** works. So we take the users question, generate embedding, do the look up, find the document, put it into a prompt, feed it into the model, get a response.
+
+Once there is something in memory the **Condense Question Chain** will not be skipped. S
+
+So what happens if we were to send a second message into this chain?
+![](
+
