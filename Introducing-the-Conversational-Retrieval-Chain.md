@@ -36,5 +36,15 @@ The **Combine Docs Chain** works identical to how a **RetrievalQA Chain** works.
 Once there is something in memory the **Condense Question Chain** will not be skipped. S
 
 So what happens if we were to send a second message into this chain?
-![](
+![](https://private-user-images.githubusercontent.com/13081018/361145499-b764c685-5e32-4d55-930c-ebcaeab406d7.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjQ1MDc4MTIsIm5iZiI6MTcyNDUwNzUxMiwicGF0aCI6Ii8xMzA4MTAxOC8zNjExNDU0OTktYjc2NGM2ODUtNWUzMi00ZDU1LTkzMGMtZWJjYWVhYjQwNmQ3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MjQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODI0VDEzNTE1MlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE0NTZmZTQ2NzQ4NTVlOWNlMDNmMjIyZDRlYjQzOTQ4MmQzZmRhMzAzZTA0YThmMGEwODRjN2FjMTFiNjBmNDAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.sfamwi2lLT--6PcvFSyk3FJgqmZPxVMiNjzE-qzPJKk)
+
+Because there is something inside of memory, the **Condense Question Chain** runs and takes the users new input, plus all the original messages exchanged in memory and merge it into a prompt and the prompt in the example, is directly out of the source code of LangChain. It says we will take all previous messages, put them in here and put in the users latest question and ask the LLM to rephrase the users question to be its own standalone single refined question.
+
+We take the original human message, the follow up message, the new user message and that gets sent off to the LLM.
+
+So in this case we might get back a response of "exactly how much spice does India produce?". 
+
+This refined question is passed along to the **Combined Docs Chain**, a similarity search is done, get some result, the question plus relevant document gets merged into the prompt, fed to the LLM and get a response, so this way we get something that makes sense and within context.
+
+In this app I put together this idea of custom memory and merge it into the **Conversational Retrieval Chain** and ensure the retriever scopes any retrieval it makes.
 
